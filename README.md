@@ -1,6 +1,8 @@
 # Playwright E2E Framework
 
-![tests](https://github.com/ayaelbetar/playwright-e2e-framework/actions/workflows/tests.yml/badge.svg)
+[![tests](https://github.com/ayaelbetar/playwright-e2e-framework/actions/workflows/tests.yml/badge.svg)](https://github.com/ayaelbetar/playwright-e2e-framework/actions/workflows/tests.yml)
+
+**Latest test report:** [ayaelbetar.github.io/playwright-e2e-framework](https://ayaelbetar.github.io/playwright-e2e-framework/) (updated on every run of `main`)
 
 A Playwright + TypeScript test framework for UI and API testing, built the way I set up test automation for product teams: page objects, fixtures, test-data factories, contract checks, CI with sharding, and a flaky-test report on every run.
 
@@ -52,7 +54,7 @@ Every push, pull request and a nightly run:
 
 1. **Typecheck** the whole project first, so broken code never reaches the test run.
 2. **Run tests in 2 parallel shards** with 2 retries on CI.
-3. **Merge the shard reports** into one HTML report, uploaded as an artifact and published to GitHub Pages from `main` (set the repository variable `PAGES_ENABLED=true` to turn publishing on).
+3. **Merge the shard reports** into one HTML report, uploaded as an artifact and published to [GitHub Pages](https://ayaelbetar.github.io/playwright-e2e-framework/) from `main`.
 4. **Write a test-health summary** to the job page: total, passed, flaky, failed and flaky rate, plus the list of flaky tests.
 
 ## Design decisions

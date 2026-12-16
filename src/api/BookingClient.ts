@@ -42,6 +42,12 @@ export class BookingClient {
     return parse(res, BookingSchema);
   }
 
+  /** Partial update: sends only the given fields. The API should leave the others as they were. */
+  async patch(id: number, changes: Partial<BookingInput>, token: string) {
+    const res = await this.request.patch(`/booking/${id}`, { data: changes, headers: { Cookie: `token=${token}` } });
+    return parse(res, BookingSchema);
+  }
+
   async deleteRaw(id: number, token?: string) {
     return this.request.delete(`/booking/${id}`, { headers: token ? { Cookie: `token=${token}` } : {} });
   }

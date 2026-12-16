@@ -26,6 +26,18 @@ test.describe('Booking API', () => {
     expect(await bookings.update(bookingid, changes, token)).toEqual(changes);
   });
 
+  test('a partial update changes only the fields that were sent', async ({ bookings }) => {
+    const original = buildBooking();
+    const { bookingid } = await bookings.create(original);
+    const token = await bookings.token();
+    const changes = { totalprice: 275, additionalneeds: 'Airport pickup' };
+    const expected = { ...original, ...changes };
+
+    expect(await bookings.patch(bookingid, changes, token)).toEqual(expected);
+    // Read it back: the response alone does not prove that the change was saved.
+    expect(await bookings.get(bookingid)).toEqual(expected);
+  });
+
   test('delete without a token is refused and the booking survives', async ({ bookings }) => {
     const { bookingid } = await bookings.create(buildBooking());
 

@@ -29,7 +29,7 @@ npm run report      # open the HTML report
 | Login | valid user, locked-out user, wrong password, empty fields, protected page without a session |
 | Cart | badge count on add and remove, cart keeps items, sorting by price both ways |
 | Checkout | total = subtotal + tax, order completes and empties the cart, each required field |
-| Booking API | create and read back, search by guest name, update with auth, delete refused without a token, delete removes the booking |
+| Booking API | create and read back, search by guest name, update with auth, partial update leaves other fields unchanged, delete refused without a token, delete removes the booking |
 
 ## Structure
 
